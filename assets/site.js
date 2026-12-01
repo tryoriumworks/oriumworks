@@ -9,6 +9,28 @@ const menu=document.querySelector('.menu'),nav=document.querySelector('#nav');
 menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
 nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu?.setAttribute('aria-expanded','false')}));
 async function copy(text,button){const label=button.textContent;try{await navigator.clipboard.writeText(text);button.textContent='Copied'}catch{const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();button.textContent=ok?'Copied':'Copy unavailable'}setTimeout(()=>button.textContent=label,1800)}
+// Orium Works contract address (provided by project owner).
+const contractAddress = '0xc2d254920d2cf314cba056a1aae2c45eed8900d5';
+if (dialog) {
+ const description=dialog.querySelector('p');
+ if(description) description.textContent='Official $ORIUM contract address.';
+ const pending=dialog.querySelector('.pending');
+ if(pending) {
+  pending.textContent=contractAddress;
+  pending.style.overflowWrap='anywhere';
+  pending.style.wordBreak='break-all';
+  pending.style.userSelect='all';
+  pending.style.fontFamily='monospace';
+  pending.style.fontSize='14px';
+  const copyAddress=document.createElement('button');
+  copyAddress.type='button';
+  copyAddress.className='btn lime full';
+  copyAddress.textContent='Copy Address';
+  copyAddress.style.marginBottom='10px';
+  copyAddress.addEventListener('click',()=>copy(contractAddress,copyAddress));
+  pending.after(copyAddress);
+ }
+}
 document.querySelectorAll('[data-copy-target]').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.copyTarget);if(el)copy(el.textContent,b)}));
 const search=document.querySelector('#doc-search');search?.addEventListener('input',()=>{let count=0;document.querySelectorAll('[data-doc]').forEach(s=>{s.hidden=!s.textContent.toLowerCase().includes(search.value.trim().toLowerCase());if(!s.hidden)count++});document.querySelector('#no-docs').hidden=count>0});
 const form=document.querySelector('#workspace-form');if(form){
